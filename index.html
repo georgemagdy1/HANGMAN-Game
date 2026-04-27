@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HANGMAN Game</title>
+  <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>HANGMAN Game</h1>
+  <p class="subtitle">  &mdash; Guess before it's too late</p>
+
+  <div id="game-container">
+    <div class="game-body">
+
+      <div id="hangman-visual">
+        <svg height="220" width="190" viewBox="0 0 190 220">
+         
+          <line x1="20" y1="210" x2="170" y2="210" class="draw-line"/>
+          <line x1="90" y1="210" x2="90" y2="10"  class="draw-line"/>
+          <line x1="90" y1="10"  x2="145" y2="10"  class="draw-line"/>
+          <line x1="145" y1="10"  x2="145" y2="40"  class="draw-line"/>
+         
+          <circle cx="145" cy="60" r="19" class="body-part head"/>
+          <line x1="145" y1="79" x2="145" y2="140" class="body-part body"/>
+          <line x1="145" y1="100" x2="122" y2="125" class="body-part arm-l"/>
+          <line x1="145" y1="100" x2="168" y2="125" class="body-part arm-r"/>
+          <line x1="145" y1="140" x2="122" y2="172" class="body-part leg-l"/>
+          <line x1="145" y1="140" x2="168" y2="172" class="body-part leg-r"/>
+        </svg>
+
+        <div id="result-image-container" style="margin-top:10px;">
+          <img id="win-img"  src="image1.png"  alt="Victory!"/>
+          <img id="lose-img" src="image.png" alt="Game over"/>
+        </div>
+      </div>
+
+      <div class="right-panel">
+        <div>
+          <div class="attempts-row">
+            LIVES &nbsp;
+            <div class="attempts-pips" id="pips"></div>
+          </div>
+        </div>
+
+        <hr class="divider"/>
+
+        <div class="category-tag">Guess the word</div>
+        <div id="word-display"></div>
+
+        <div id="result-msg"></div>
+
+        <hr class="divider"/>
+
+        <div id="keyboard"></div>
+
+        <button id="reset-btn" onclick="initGame()">▶ Play Again</button>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="fireworks-container"></div>
+  <script src="main.js"></script>
+
+</body>
+</html>
